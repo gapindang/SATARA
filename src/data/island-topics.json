@@ -1,0 +1,594 @@
+[
+  {
+    "id": "sumatra",
+    "name": "Sumatra",
+    "regionId": "sumatra",
+    "description": "Dari kesepakatan menjaga sungai hingga hutan hujan dan tantangan daerah aliran sungai.",
+    "topics": [
+      {
+        "id": "lubuk-larangan",
+        "category": "kearifan-lokal",
+        "title": "Lubuk larangan: menjaga sungai bersama",
+        "location": "Lumban Dolok, Mandailing Natal",
+        "summary": "Kesepakatan masyarakat memberi ruang bagi ikan dan ekosistem sungai untuk tetap terjaga.",
+        "facts": [
+          "Pemkab Mandailing Natal melaporkan kegiatan di lubuk larangan Aek Katong, Desa Lumban Dolok, pada 1 Juli 2026.",
+          "Praktik ini mengaitkan aturan pemanfaatan ikan dengan tanggung jawab bersama merawat sungai."
+        ],
+        "question": "Bagaimana kesepakatan warga dapat menjadi suara utama dalam karyamu?",
+        "sources": [
+          {
+            "title": "Lubuk Larangan, Wahana Menjaga Ekosistem dan Pelestarian Ikan",
+            "publisher": "Pemkab Mandailing Natal",
+            "url": "https://info.madina.go.id/lubuk-larangan-wahana-menjaga-ekosistem-dan-pelestarian-ikan/",
+            "publishedAt": "2026-07-01",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "hutan-leuser",
+        "category": "sda",
+        "title": "Hutan Leuser, ruang hidup yang dipulihkan",
+        "location": "Taman Nasional Gunung Leuser",
+        "summary": "Hutan hujan menjadi habitat satwa sekaligus menjaga fungsi air, tanah, dan simpanan karbon.",
+        "facts": [
+          "Pada 25 November 2026, Kementerian Kehutanan melaporkan penertiban sawit ilegal untuk pemulihan ekosistem TN Gunung Leuser.",
+          "Kawasan ini merupakan habitat orangutan, harimau, dan badak; pemulihan hutan berkaitan dengan perlindungan keanekaragaman hayati."
+        ],
+        "question": "Bagaimana kamu menggambarkan hutan sebagai ruang hidup, dengan tetap membedakan fakta dan imajinasi?",
+        "sources": [
+          {
+            "title": "Pulihkan Ekosistem TN Gunung Leuser",
+            "publisher": "Kementerian Kehutanan",
+            "url": "https://www.kehutanan.go.id/news/pulihkan-ekosistem-tn-gunung-leuser-kemenhut-dalam-kesatuan-satgas-pkh-tertibkan-sawit-ilegal",
+            "publishedAt": "2026-11-25",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "banjir-sumatra",
+        "category": "isu-2026",
+        "title": "Banjir dan kesiapsiagaan di sekitar sungai",
+        "location": "Palembang, Medan, dan Nias Utara",
+        "summary": "Laporan November 2026 memperlihatkan hubungan hujan, luapan sungai, dan kehidupan permukiman.",
+        "facts": [
+          "BNPB pada 27 November 2026 melaporkan banjir di Palembang pada 26 November serta di Medan dan Nias Utara pada 25 November.",
+          "Dalam laporan tersebut, banjir di Medan dan Nias Utara sudah surut pada 26 November. Informasi ini adalah kondisi saat pelaporan, bukan status banjir langsung hari ini."
+        ],
+        "question": "Suara siapa yang perlu didengar dalam karya tentang kehidupan di tepian sungai?",
+        "sources": [
+          {
+            "title": "Perkembangan Situasi dan Penanganan Bencana, 27 November 2026",
+            "publisher": "BNPB",
+            "url": "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-27-november-2026",
+            "publishedAt": "2026-11-27",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jawa",
+    "name": "Jawa",
+    "regionId": "jawa",
+    "description": "Membaca musim, mengenali energi bumi, dan memahami kehidupan di lereng serta aliran sungai.",
+    "topics": [
+      {
+        "id": "pranata-mangsa",
+        "category": "kearifan-lokal",
+        "title": "Pranata mangsa, pengetahuan membaca musim",
+        "location": "Tradisi pertanian Jawa",
+        "summary": "Pengetahuan musim menjadi pintu masuk untuk memahami hubungan petani dengan alam.",
+        "facts": [
+          "Almanak BMKG 2026 memuat pranata mangsa sebagai sistem pembagian musim dalam tradisi Jawa.",
+          "Sistem ini membagi siklus tahunan ke dalam dua belas mangsa dan berkaitan dengan pengetahuan pertanian."
+        ],
+        "question": "Bagaimana mempertemukan pengetahuan musim yang diwariskan dengan pengamatan cuaca masa kini?",
+        "sources": [
+          {
+            "title": "Almanak BMKG 2026: Pranata Mangsa",
+            "publisher": "BMKG",
+            "url": "https://content.bmkg.go.id/wp-content/uploads/almanak_2026_comprev.pdf",
+            "publishedAt": "2026",
+            "kind": "latar",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "panas-bumi",
+        "category": "sda",
+        "title": "Panas bumi Ungaran: potensi dan kajian",
+        "location": "Gunung Ungaran, Jawa Tengah",
+        "summary": "Sumber energi panas bumi perlu dipahami bersama tahapan kajian dan konteks lingkungan setempat.",
+        "facts": [
+          "Kementerian ESDM pada 2 September 2026 menjelaskan pengembangan panas bumi Ungaran berlangsung bertahap dan berbasis kajian.",
+          "Pengembangan ini perlu memperhatikan lingkungan serta kawasan cagar budaya Gedong Songo. Rencana pengembangan tidak berarti pembangkit sudah beroperasi pada 2026."
+        ],
+        "question": "Bagaimana menulis tentang harapan energi sekaligus tanggung jawab terhadap tempat?",
+        "sources": [
+          {
+            "title": "Pengembangan Panas Bumi Gunung Ungaran Dilakukan Bertahap dan Berbasis Kajian",
+            "publisher": "Kementerian ESDM",
+            "url": "https://esdm.go.id/en/media-center/news-archives/esdm-pengembangan-panas-bumi-gunung-ungaran-dilakukan-bertahap-dan-berbasis-kajian",
+            "publishedAt": "2026-09-02",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "longsor-jawa",
+        "category": "isu-2026",
+        "title": "Hujan, lereng, dan akses warga",
+        "location": "Garut dan Cianjur, Jawa Barat",
+        "summary": "Peristiwa November 2026 memperlihatkan kerentanan rumah dan jalur penghubung warga.",
+        "facts": [
+          "Laporan BNPB pada 27 November 2026 mencatat longsor setelah hujan deras di Desa Toblong, Garut, pada 25 November.",
+          "Di Desa Puncak Baru, Cianjur, luapan Sungai Cimaragang pada 26 November merobohkan jembatan penghubung. Penanganan dan dampak mengacu pada waktu laporan tersebut."
+        ],
+        "question": "Bagaimana hilangnya akses jalan memengaruhi sudut pandang tokoh yang kamu ciptakan?",
+        "sources": [
+          {
+            "title": "Perkembangan Situasi dan Penanganan Bencana, 27 November 2026",
+            "publisher": "BNPB",
+            "url": "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-27-november-2026",
+            "publishedAt": "2026-11-27",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kalimantan",
+    "name": "Kalimantan",
+    "regionId": "kalimantan",
+    "description": "Hutan adat, rawa gambut, dan kehidupan masyarakat di sepanjang sungai.",
+    "topics": [
+      {
+        "id": "hutan-adat",
+        "category": "kearifan-lokal",
+        "title": "Hutan adat dan kesepakatan pengelolaan",
+        "location": "Bulungan, Kalimantan Utara",
+        "summary": "Pengetahuan dan hak masyarakat adat hadir dalam pembicaraan tentang pengelolaan hutan.",
+        "facts": [
+          "Pada 30 Juli 2026, Kementerian Kehutanan melaporkan dorongan kesepakatan tata kelola hutan yang melibatkan MHA Punan Batu Benau Sajau.",
+          "Kesepakatan membahas perlindungan masyarakat adat dan kepastian pengelolaan pada wilayah yang beririsan dengan perizinan. Berita ini tidak sama dengan penetapan final seluruh wilayah sebagai hutan adat."
+        ],
+        "question": "Bagaimana menghadirkan suara masyarakat adat secara hormat tanpa mengarang kesaksian nyata?",
+        "sources": [
+          {
+            "title": "Kesepakatan Tata Kelola Hutan Adat",
+            "publisher": "Kementerian Kehutanan",
+            "url": "https://www.kehutanan.go.id/news/kementerian-kehutanan-dorong-kesepakatan-tata-kelola-hutan-adat-untuk-perkuat-perlindungan-masyarakat-adat-dan-kepastian-berusaha",
+            "publishedAt": "2026-07-30",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "gambut-sebangau",
+        "category": "sda",
+        "title": "Sebangau, hutan rawa gambut",
+        "location": "Taman Nasional Sebangau, Kalimantan Tengah",
+        "summary": "Ekosistem gambut menyimpan kehidupan yang perlu dikenali sebelum dimanfaatkan.",
+        "facts": [
+          "Profil resmi kawasan konservasi menjelaskan Sebangau sebagai kawasan dengan ekosistem hutan rawa gambut.",
+          "Kawasan ini menjadi habitat orangutan dan berbagai satwa lain. Profil tersebut dipakai sebagai latar ekologi, bukan laporan kejadian baru 2026."
+        ],
+        "question": "Apa yang dapat dilihat, didengar, dan dibayangkan dari sebuah hutan gambut?",
+        "sources": [
+          {
+            "title": "Profil Kawasan Konservasi: Taman Nasional Sebangau",
+            "publisher": "Ditjen KSDAE, Kementerian Kehutanan",
+            "url": "https://ksdae.kehutanan.go.id/kawasan-konservasi/100244034/",
+            "publishedAt": null,
+            "kind": "latar",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "banjir-melawi",
+        "category": "isu-2026",
+        "title": "Ketika Sungai Purak meluap",
+        "location": "Melawi, Kalimantan Barat",
+        "summary": "Banjir November 2026 menjadi bahan refleksi tentang sungai dan akses permukiman.",
+        "facts": [
+          "BNPB pada 27 November 2026 melaporkan hujan lebat dan luapan Sungai Purak di Melawi pada 25 November.",
+          "Akses kendaraan warga terkendala karena jalan terendam. Laporan juga menyebut pemantauan debit air terus dilakukan oleh pemerintah daerah."
+        ],
+        "question": "Bagaimana sungai dapat hadir sebagai sumber kehidupan sekaligus bagian dari konflik cerita?",
+        "sources": [
+          {
+            "title": "Perkembangan Situasi dan Penanganan Bencana, 27 November 2026",
+            "publisher": "BNPB",
+            "url": "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-27-november-2026",
+            "publishedAt": "2026-11-27",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sulawesi",
+    "name": "Sulawesi",
+    "regionId": "sulawesi",
+    "description": "Pengetahuan bahari, bentang karst, dan kesiapsiagaan masyarakat pesisir.",
+    "topics": [
+      {
+        "id": "pinisi",
+        "category": "kearifan-lokal",
+        "title": "Pinisi dan pengetahuan bahari",
+        "location": "Bulukumba, Sulawesi Selatan",
+        "summary": "Tradisi pembuatan perahu bertemu ruang perayaan budaya dalam kalender 2026.",
+        "facts": [
+          "Kalender Indonesia Travel mencantumkan Festival Pinisi 2026 di Bulukumba pada 15–17 Oktober 2026.",
+          "Entri kalender adalah informasi agenda. Materi ini tidak menganggap jadwal sebagai bukti bahwa seluruh kegiatan telah terlaksana."
+        ],
+        "question": "Bagaimana pengetahuan pembuat perahu bisa menjadi inspirasi karya tanpa menciptakan kutipan narasumber palsu?",
+        "sources": [
+          {
+            "title": "Festival Pinisi 2026",
+            "publisher": "Kementerian Pariwisata / Indonesia Travel",
+            "url": "https://www.indonesia.travel/id/en/events/event-detail/festival-pinisi-2026",
+            "publishedAt": "2026",
+            "kind": "agenda",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "karst-maros",
+        "category": "sda",
+        "title": "Karst Maros–Pangkep, bentang batu dan kehidupan",
+        "location": "Maros dan Pangkep, Sulawesi Selatan",
+        "summary": "Bentang karst menghubungkan bentuk muka bumi, ekosistem, dan kehidupan masyarakat.",
+        "facts": [
+          "UNESCO mencatat Maros Pangkep sebagai UNESCO Global Geopark dengan bentang karst yang menonjol.",
+          "Profil geopark menjadi rujukan latar geologi dan ekologi; halaman ini bukan bukti adanya peristiwa baru pada 2026."
+        ],
+        "question": "Bagaimana menulis bentang batu sebagai bagian dari lingkungan yang hidup?",
+        "sources": [
+          {
+            "title": "Maros Pangkep UNESCO Global Geopark",
+            "publisher": "UNESCO",
+            "url": "https://www.unesco.org/en/iggp/geoparks/maros-pangkep",
+            "publishedAt": "2023-05-24",
+            "kind": "latar",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "pesisir-sulut",
+        "category": "isu-2026",
+        "title": "Gempa dan kesiapsiagaan pesisir Sulawesi Utara",
+        "location": "Bitung, Minahasa, dan Kepulauan Sangihe",
+        "summary": "Analisis BMKG April 2026 memberi konteks untuk memahami peringatan dini di pesisir.",
+        "facts": [
+          "BMKG melaporkan gempa M7,6 pada 2 April 2026 di kawasan laut dekat Maluku Utara.",
+          "Dalam penjelasan lini masa peringatan dini, BMKG juga menyebut wilayah Sulawesi Utara. Status peringatan tidak boleh dianggap sebagai bukti kerusakan atau genangan di seluruh wilayah."
+        ],
+        "question": "Bagaimana karya sastra dapat menyampaikan kepedulian pesisir tanpa membesar-besarkan dampak?",
+        "sources": [
+          {
+            "title": "Analisis dan Timeline Peringatan Dini Tsunami Pascagempa M7,6",
+            "publisher": "BMKG",
+            "url": "https://www.bmkg.go.id/berita/pascagempabumi-m-7-6-bmkg-sampaikan-analisis-dan-timeline-peringatan-dini-tsunami",
+            "publishedAt": "2026-04-02",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bali",
+    "name": "Bali",
+    "regionId": "nusa-tenggara",
+    "description": "Subak, kawasan hutan pegunungan, dan tantangan pengelolaan limbah di pesisir.",
+    "topics": [
+      {
+        "id": "subak",
+        "category": "kearifan-lokal",
+        "title": "Subak, kerja sama merawat air",
+        "location": "Bali",
+        "summary": "Pengelolaan air dan organisasi lokal menjadi inspirasi tentang hubungan manusia dengan alam.",
+        "facts": [
+          "Petunjuk teknis BKK Subak/Subak Abian Tahun 2026 memuat pedoman dukungan bagi lembaga subak di Bali.",
+          "Dokumen ini merupakan pedoman program anggaran. Keberadaan pedoman tidak membuktikan semua bantuan sudah disalurkan."
+        ],
+        "question": "Bagaimana kerja sama dalam pengelolaan air dapat menjadi pusat konflik atau citraan karyamu?",
+        "sources": [
+          {
+            "title": "Petunjuk Teknis BKK Subak/Subak Abian Tahun 2026",
+            "publisher": "Dinas Pemajuan Masyarakat Adat Bali",
+            "url": "https://dpma.baliprov.go.id/wp-content/uploads/2026/03/FINAL-Juknis-BKK-Subak-Tahun-2026.pdf",
+            "publishedAt": "2026",
+            "kind": "latar",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "hutan-batur",
+        "category": "sda",
+        "title": "Kawasan hutan Batur dan Panelokan",
+        "location": "Bangli, Bali",
+        "summary": "Kawasan konservasi perlu dijaga bersama agar fungsi ekologinya berlanjut.",
+        "facts": [
+          "BKSDA Bali pada September 2026 melaporkan penguatan aksi bersama pencegahan kebakaran kawasan konservasi.",
+          "TWA Gunung Batur Bukit Payang dan TWA Panelokan termasuk kawasan yang dibahas dalam upaya perlindungan tersebut."
+        ],
+        "question": "Bagaimana menggambarkan upaya menjaga kawasan sebelum kerusakan terjadi?",
+        "sources": [
+          {
+            "title": "Jaga Kawasan, Jaga Kehidupan: Aksi Bersama Cegah Karhutla",
+            "publisher": "BKSDA Bali",
+            "url": "https://ksda-bali.go.id/berita/jaga-kawasan-jaga-kehidupan-bksda-bali-perkuat-aksi-bersama-cegah-karhutla",
+            "publishedAt": "2026-09-09",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "limbah-suwung",
+        "category": "isu-2026",
+        "title": "Air lindi Suwung dan mangrove",
+        "location": "Suwung, Bali",
+        "summary": "Pengolahan limbah menjadi persoalan yang berkaitan dengan perlindungan ekosistem pesisir.",
+        "facts": [
+          "Kementerian Lingkungan Hidup pada 24 Oktober 2026 memberitakan desakan penyelesaian pengolahan air lindi TPA Suwung.",
+          "Laporan menghubungkan penanganan air lindi dengan perlindungan mangrove. Materi ini tidak menyatakan bahwa seluruh persoalan limbah sudah selesai."
+        ],
+        "question": "Bagaimana menulis hubungan sampah di daratan dengan kehidupan mangrove di pesisir?",
+        "sources": [
+          {
+            "title": "Penyelesaian Pengolah Air Lindi TPA Suwung untuk Mangrove Bali",
+            "publisher": "Kementerian Lingkungan Hidup",
+            "url": "https://kemenlh.go.id/news/detail/wamen-lh-desak-penyelesaian-pengolah-limbah-air-lindi-tpa-suwung-untuk-selamatkan-ekosistem-mangrove-bali",
+            "publishedAt": "2026-10-24",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nusa-tenggara",
+    "name": "Nusa Tenggara",
+    "regionId": "nusa-tenggara",
+    "description": "Aturan lokal menjaga mata air, potensi pesisir, dan pengalaman musim kering.",
+    "topics": [
+      {
+        "id": "awig-awig",
+        "category": "kearifan-lokal",
+        "title": "Awig-awig untuk perlindungan mata air",
+        "location": "Santong, Lombok Utara",
+        "summary": "Aturan bersama menjadi cara warga menyuarakan pentingnya sumber air.",
+        "facts": [
+          "Yayasan SHEEP Indonesia melaporkan penguatan aturan awig-awig perlindungan mata air di kawasan Santong.",
+          "Laporan mencatat penandatanganan pada 6 Agustus 2026 di Kayangan, Lombok Utara, setelah proses partisipatif bersama unsur lokal."
+        ],
+        "question": "Bagaimana kesepakatan melindungi mata air dapat diterjemahkan menjadi pesan sastra?",
+        "sources": [
+          {
+            "title": "Penguatan Awig-awig dan Perlindungan Mata Air Santong",
+            "publisher": "Yayasan SHEEP Indonesia",
+            "url": "https://www.sheepindonesia.org/id/kegiatan-program/manajemen-bencana-dan-perubahan-iklim/bscrrd-id/penguatan-awig-awig-dan-pelembagaan-lokal-perlindungan-mata-air-di-kawasan-santong.html",
+            "publishedAt": "2026",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "rumput-laut",
+        "category": "sda",
+        "title": "Rumput laut dan kehidupan desa pesisir",
+        "location": "Lifuleo dan Tablolong, Kupang Barat",
+        "summary": "Sumber daya pesisir mendukung penghidupan sekaligus membutuhkan pengelolaan yang baik.",
+        "facts": [
+          "KKP pada 25 Februari 2026 membahas pengembangan desa pesisir di Lifuleo dan Tablolong, Kabupaten Kupang.",
+          "Rumput laut dan perikanan tangkap menjadi bagian potensinya. Dukungan pascapanen yang dibahas merupakan arah pengembangan, bukan hasil yang seluruhnya sudah tercapai."
+        ],
+        "question": "Bagaimana menghadirkan kehidupan pembudi daya tanpa mengarang pengalaman orang tertentu?",
+        "sources": [
+          {
+            "title": "KKP Dorong Kemandirian Desa Pesisir di Kupang",
+            "publisher": "Kementerian Kelautan dan Perikanan",
+            "url": "https://kkp.go.id/news/news-detail/kkp-dorong-kemandirian-desa-pesisir-di-kupang-6Bzn.html",
+            "publishedAt": "2026-02-25",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "hari-tanpa-hujan",
+        "category": "isu-2026",
+        "title": "Hari tanpa hujan dan ketersediaan air",
+        "location": "Sejumlah wilayah Nusa Tenggara Timur",
+        "summary": "Pemantauan musim kering 2026 memberi bahan untuk memahami kebutuhan air.",
+        "facts": [
+          "Dinas Pertanian dan Ketahanan Pangan NTT pada 1 Oktober 2026 mengulas pemantauan hari tanpa hujan BMKG per 30 September.",
+          "Sejumlah titik mengalami hari tanpa hujan kategori ekstrem. Kondisi antarlokasi berbeda dan laporan September tidak otomatis menggambarkan keadaan Desember."
+        ],
+        "question": "Bagaimana keterbatasan air mengubah ritme kehidupan dan pilihan kata dalam karyamu?",
+        "sources": [
+          {
+            "title": "Hari Tanpa Hujan Ekstrem NTT",
+            "publisher": "Dinas Pertanian dan Ketahanan Pangan NTT",
+            "url": "https://distankp.nttprov.go.id/hari-tanpa-hujan-ekstrem-ntt/",
+            "publishedAt": "2026-10-01",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maluku",
+    "name": "Kepulauan Maluku",
+    "regionId": "maluku",
+    "description": "Sasi, kekayaan perikanan, dan pengetahuan tentang wilayah kepulauan yang aktif secara tektonik.",
+    "topics": [
+      {
+        "id": "sasi",
+        "category": "kearifan-lokal",
+        "title": "Sasi, memberi waktu bagi alam",
+        "location": "Sejumlah komunitas adat di Maluku",
+        "summary": "Aturan adat tentang waktu pemanfaatan sumber daya membantu membahas tanggung jawab bersama.",
+        "facts": [
+          "Kajian Fakultas Hukum Universitas Pattimura menjelaskan sasi dalam perlindungan dan pengelolaan lingkungan masyarakat adat Maluku.",
+          "Rujukan ini terbit pada 2013. Ia digunakan sebagai pengetahuan latar dan tidak diklaim sebagai peristiwa baru 2026."
+        ],
+        "question": "Bagaimana larangan sementara dapat menjadi pesan tentang kesabaran dan keberlanjutan?",
+        "sources": [
+          {
+            "title": "Kearifan Lokal Masyarakat Adat Maluku dalam Pengelolaan Lingkungan",
+            "publisher": "Fakultas Hukum Universitas Pattimura",
+            "url": "https://fh.unpatti.ac.id/kearifan-lokal-masyarakat-adat-maluku-dalam-perlindungan-dan-pengelolaan-lingkungan-hidup/",
+            "publishedAt": "2013-07-12",
+            "kind": "latar",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "tuna-maluku",
+        "category": "sda",
+        "title": "Tuna dan mata pencaharian pesisir",
+        "location": "Maluku",
+        "summary": "Perikanan menghubungkan laut, pekerjaan, dan rantai pemanfaatan sumber daya.",
+        "facts": [
+          "KKP pada 3 Juli 2026 melaporkan fasilitasi ekspor perdana tuna Maluku ke Thailand.",
+          "Peristiwa perdagangan memperlihatkan nilai ekonomi perikanan. Ekspor tidak dengan sendirinya membuktikan stok ikan tidak terbatas atau penangkapan selalu berkelanjutan."
+        ],
+        "question": "Bagaimana menulis nilai laut tanpa memandangnya hanya sebagai komoditas?",
+        "sources": [
+          {
+            "title": "KKP Fasilitasi Ekspor Perdana Tuna Maluku ke Thailand",
+            "publisher": "Kementerian Kelautan dan Perikanan",
+            "url": "https://kkp.go.id/news/news-detail/kkp-fasilitasi-ekspor-perdana-tuna-maluku-ke-thailand-GMk5.html",
+            "publishedAt": "2026-07-03",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "gempa-banda",
+        "category": "isu-2026",
+        "title": "Gempa Laut Banda dan literasi informasi",
+        "location": "Laut Banda, Maluku",
+        "summary": "Informasi gempa perlu dibaca dengan teliti agar magnitudo tidak disamakan dengan ancaman tsunami.",
+        "facts": [
+          "BMKG pada 16 November 2026 merilis informasi gempa M5,4 di Laut Banda.",
+          "Pada rilis tersebut BMKG menyatakan gempa tidak berpotensi tsunami. Keterangan ini berlaku untuk kejadian tersebut, bukan semua gempa di Maluku."
+        ],
+        "question": "Bagaimana menyampaikan ketegangan sebuah peristiwa tanpa menciptakan informasi bencana palsu?",
+        "sources": [
+          {
+            "title": "Gempa Bumi M5,4, 266 km Tenggara Ambon–Maluku",
+            "publisher": "BMKG",
+            "url": "https://www.bmkg.go.id/gempabumi/20261116035430",
+            "publishedAt": "2026-11-16",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "papua",
+    "name": "Papua",
+    "regionId": "papua",
+    "description": "Pengetahuan menganyam, pangan sagu, serta tantangan perlindungan lahan dan kesehatan.",
+    "topics": [
+      {
+        "id": "noken",
+        "category": "kearifan-lokal",
+        "title": "Noken dan perlindungan pengetahuan lokal",
+        "location": "Jayawijaya, Papua Pegunungan",
+        "summary": "Keterampilan menganyam membawa hubungan antara bahan alam, identitas, dan pewarisan pengetahuan.",
+        "facts": [
+          "Kanwil Kementerian Hukum Papua pada 23 Juni 2026 memberitakan dorongan pendaftaran indikasi geografis Noken Cenderawasih dan Noken Pelangi Jayawijaya.",
+          "Dorongan pendaftaran merupakan proses pengusulan; materi ini tidak menyatakan status indikasi geografis sudah disahkan."
+        ],
+        "question": "Bagaimana menghargai pengetahuan perajin sambil menjaga ketepatan informasi tentang proses perlindungannya?",
+        "sources": [
+          {
+            "title": "Dorongan Pendaftaran Indikasi Geografis Noken Jayawijaya",
+            "publisher": "Kanwil Kementerian Hukum Papua",
+            "url": "https://papua.kemenkum.go.id/berita-utama/kanwil-kemenkum-papua-dorong-pendaftaran-indikasi-geografis-noken-cenderawasih-dan-noken-pelangi-jayawijaya",
+            "publishedAt": "2026-06-23",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "sagu",
+        "category": "sda",
+        "title": "Sagu dan kemandirian pangan",
+        "location": "Papua",
+        "summary": "Pangan lokal membuka pembahasan tentang alam dan pemberdayaan masyarakat adat.",
+        "facts": [
+          "Pemprov Papua dalam pemberitaan Seminar Nasional Sagu Papua 2026 membahas kemandirian pangan dan pemberdayaan masyarakat adat.",
+          "Sagu ditempatkan dalam pembicaraan tentang pangan lokal dan pengelolaan potensi daerah. Materi ini tidak mengklaim target program sudah seluruhnya tercapai."
+        ],
+        "question": "Bagaimana pangan lokal menjadi simbol hubungan antara tanah, ingatan, dan masa depan?",
+        "sources": [
+          {
+            "title": "Seminar Nasional Sagu Papua 2026",
+            "publisher": "Pemprov Papua, Biro Perekonomian",
+            "url": "https://ekbang.papua.go.id/berita/pemprov-papua-dorong-kemandirian-pangan-dan-pemberdayaan-masyarakat-adat",
+            "publishedAt": "2026",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "karhutla-merauke",
+        "category": "isu-2026",
+        "title": "Karhutla dan kehidupan di Merauke",
+        "location": "Merauke, Papua Selatan",
+        "summary": "Laporan Oktober 2026 menghubungkan lahan kering, aktivitas manusia, dan pengendalian kebakaran.",
+        "facts": [
+          "BNPB pada 31 Oktober 2026 melaporkan penguatan penanganan kebakaran hutan dan lahan di Merauke.",
+          "Laporan membahas kondisi kering dan aktivitas pembakaran lahan, serta perlunya edukasi dan pencegahan bersama. Situasi ini merujuk pada periode laporan, bukan luas kebakaran langsung hari ini."
+        ],
+        "question": "Bagaimana menyuarakan kepedulian terhadap tanah dan kesehatan warga tanpa menyalahkan seluruh komunitas?",
+        "sources": [
+          {
+            "title": "Pencegahan Pembakaran Lahan dan Penanganan Karhutla Merauke",
+            "publisher": "BNPB",
+            "url": "https://www.bnpb.go.id/berita/kepala-bnpb-minta-pembakaran-lahan-dicegah-penanganan-karhutla-di-merauke-diperkuat",
+            "publishedAt": "2026-10-31",
+            "kind": "laporan",
+            "verifiedAt": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  }
+]

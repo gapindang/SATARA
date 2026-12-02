@@ -1,0 +1,7 @@
+UI icons: Lucide collection, served through the Iconify SVG API.
+Source: https://icon-sets.iconify.design/lucide/
+Provider: https://api.iconify.design/
+Documentation: https://iconify.design/docs/api/svg.html
+Local fallback: lucide-react (see its bundled license).
+Google logo: https://api.iconify.design/logos/google-icon.svg
+Google and its logo remain trademarks of Google.

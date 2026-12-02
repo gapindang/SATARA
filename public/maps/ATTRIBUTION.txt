@@ -1,0 +1,13 @@
+Indonesia GeoJSON & TopoJSON Maps (38 Provinces)
+Author / repository: Deny Herianto
+https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces
+Source file:
+https://raw.githubusercontent.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces/main/GeoJSON/indonesia-38-provinces.geojson
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Dataset license statement:
+https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces/blob/main/DATA_LICENSE.md
+Changes in SATARA: GeoJSON coordinates projected to Mercator SVG paths, rounded to two decimal display coordinates, with calculated bounds and label positions. The dataset's 38 province features and source IDs are preserved.
+The simplified shapes are used as a geographic learning interface.
+
+The displayed island map merges shared provincial edges into eight selectable island/archipelago groups. Only coastline edges remain; no provincial divisions are rendered. Original province data remains available for attribution, reproduction, and legacy links.

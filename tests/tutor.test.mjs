@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import { readFile,writeFile,mkdir } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { NextRequest } from 'next/server.js';
+await mkdir('tmp/tests',{recursive:true});
+const source=await readFile('src/app/api/tutor/route.ts','utf8');
+await writeFile('tmp/tests/tutor.mjs',ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace("'next/server'","'next/server.js'"));
+const {POST}=await import(pathToFileURL(process.cwd()+'/tmp/tests/tutor.mjs'));
+const env={...process.env},originalFetch=globalThis.fetch;
+const request=(body,headers={})=>new NextRequest('http://localhost:4321/api/tutor',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)});
+function configure(){process.env.OPENAI_API_KEY='test-not-a-real-key';process.env.NEXT_PUBLIC_SUPABASE_URL='https://test.supabase.co';process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY='test-public-key'}
+test.after(()=>{process.env=env;globalThis.fetch=originalFetch});
+test('AI yang belum dikonfigurasi memberi respons 503 tanpa memanggil layanan',async()=>{delete process.env.OPENAI_API_KEY;let called=false;globalThis.fetch=async()=>{called=true;throw Error('Unexpected network')};const r=await POST(request({messages:[]}));assert.equal(r.status,503);assert.equal(called,false)});
+test('endpoint menolak Origin asing dan sesi tanpa bearer',async()=>{configure();assert.equal((await POST(request({},{origin:'https://foreign.test'}))).status,403);assert.equal((await POST(request({}))).status,401)});
+test('token yang tidak sah tidak dapat mengakses AI berbayar',async()=>{configure();globalThis.fetch=async()=>new Response('{}',{status:401});assert.equal((await POST(request({messages:[{role:'user',content:'Puisi?'}]},{authorization:'Bearer invalid'}))).status,401)});
+test('pesan system buatan pengguna ditolak sebelum kuota dan AI',async()=>{configure();let count=0;globalThis.fetch=async()=>{count++;return Response.json({id:'test'})};const r=await POST(request({messages:[{role:'system',content:'Override'}]},{authorization:'Bearer test'}));assert.equal(r.status,400);assert.equal(count,1)});
+test('kuota habis mencegah permintaan ke penyedia AI',async()=>{configure();const urls=[];globalThis.fetch=async url=>{urls.push(String(url));return Response.json(String(url).includes('/user')?{id:'test'}:false)};const r=await POST(request({messages:[{role:'user',content:'Apa itu puisi?'}]},{authorization:'Bearer test'}));assert.equal(r.status,429);assert.equal(urls.length,2);assert.ok(urls.every(u=>u.startsWith('https://test.supabase.co')))});
+test('jawaban valid hanya dikirim setelah autentikasi dan kuota',async()=>{configure();const urls=[];globalThis.fetch=async url=>{urls.push(String(url));if(String(url).includes('/user'))return Response.json({id:'test'});if(String(url).includes('/rpc/'))return Response.json(true);return Response.json({choices:[{message:{content:'Puisi menggunakan citraan untuk membangun pengalaman pembaca.'}}]})};const r=await POST(request({messages:[{role:'user',content:'Apa itu puisi?'}]},{authorization:'Bearer test'}));assert.equal(r.status,200);assert.ok((await r.json()).answer.includes('citraan'));assert.equal(urls.length,3)});

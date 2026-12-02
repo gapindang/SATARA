@@ -15,13 +15,16 @@ export function Provider({children}:{children:ReactNode}) {
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),6500);return()=>clearTimeout(t)}},[toast]);
  const hydrate=useCallback(async(session:db.Session)=>{
    const profiles=await db.request('/rest/v1/profiles?id=eq.'+session.user.id+'&select=display_name,role',{},true);
-   const p=profiles[0];setUser({id:session.user.id,name:p?.display_name||session.user.user_metadata?.display_name||'Penjelajah',role:p?.role==='teacher'?'teacher':'student',email:session.user.email});setDemo(false);
-   setProgress(await db.request('/rest/v1/learning_progress?select=*&user_id=eq.'+session.user.id,{},true));
+   const p=profiles[0];if(!p)throw new Error('Profil akun belum tersedia. Hubungi pengelola SATARA.');
+   const rows=await db.request('/rest/v1/learning_progress?select=*&user_id=eq.'+session.user.id,{},true);
+   if(db.currentSession()?.user.id!==session.user.id)return;
+   setUser({id:session.user.id,name:p.display_name||session.user.user_metadata?.display_name||'Penjelajah',role:p.role==='teacher'?'teacher':'student',email:session.user.email});setDemo(false);progressRef.current=rows;setProgress(rows);
  },[]);
  useEffect(()=>{let active=true;(async()=>{try{const session=db.configured?await db.restoreSession():null;if(!active)return;if(session)await hydrate(session);else{const raw=localStorage.getItem('satara.demo');if(raw){const d=JSON.parse(raw);setUser(d);setProgress(JSON.parse(localStorage.getItem('satara.demo.progress')||'[]'));}}}catch(e){if(active)notice(e instanceof Error?e.message:'Kan lagi nanti.')}finally{if(active)setReady(true)}})();return()=>{active=false}},[hydrate,notice]);
- const login=async(email:string,password:string)=>{await hydrate(await db.signIn(email,password));localStorage.removeItem('satara.demo')};
+ useEffect(()=>db.onSessionCleared(()=>{setUser(null);setDemo(true);progressRef.current=[];setProgress([])}),[]);
+ const login=async(email:string,password:string)=>{try{await hydrate(await db.signIn(email,password));try{localStorage.removeItem('satara.demo')}catch{}}catch(e){db.storeSession(null);throw e}};
  const enterDemo=(role:'student'|'teacher'='student')=>{const u:User={id:'demo',name:'Penjelajah',role};localStorage.setItem('satara.demo',JSON.stringify(u));let restored:Progress[]=[];try{const raw=JSON.parse(localStorage.getItem('satara.demo.progress')||'[]');if(Array.isArray(raw))restored=raw}catch{}progressRef.current=restored;setUser(u);setDemo(true);setProgress(restored)};
- const logout=async()=>{try{if(!demo)await db.signOut()}catch{notice('Kamu sudah keluar di perangkat ini. Sesi daring akan kedaluwarsa otomatis.')}finally{setUser(null);setDemo(true);setProgress([]);localStorage.removeItem('satara.demo')}};
+ const logout=async()=>{try{if(db.currentSession())await db.signOut()}catch{notice('Kamu sudah keluar di perangkat ini. Sesi daring akan kedaluwarsa otomatis.')}finally{setUser(null);setDemo(true);progressRef.current=[];setProgress([]);try{localStorage.removeItem('satara.demo')}catch{}}};
  const save=async(id:string,options:{completed?:boolean;answers?:number[];reflection?:string})=>{
   if(!ready)throw new Error('Data akun masih dimuat. Coba simpan kembali sebentar lagi.');
   if(!user){if(demo)enterDemo();else throw new Error('Silakan masuk untuk menyimpan progres.');}

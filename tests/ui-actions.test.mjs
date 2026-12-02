@@ -4,6 +4,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import ts from 'typescript';
 import {state,fresh,harness,nodes,text,find,event,importComponent} from './ui-harness.mjs';
 const {AuthScreen}=await importComponent('auth-screen');
+const {PasswordRecovery}=await importComponent('password-recovery');
 const {Shell}=await importComponent('shell');
 const {Provider}=await importComponent('provider');
 const {Lesson,ActivitySync}=await importComponent('lesson');
@@ -70,6 +71,20 @@ test('jelajah siswa/guru menuju ruang yang sesuai dan layanan belum aktif diberi
  const h=harness(AuthScreen);find(h.tree,'button','Jelajah Siswa').props.onClick();assert.ok(state.calls.some(c=>c[0]==='push'&&c[1]==='/belajar'));
  find(h.tree,'button','Jelajah Guru').props.onClick();assert.equal(state.ctx.user.role,'teacher');assert.ok(state.calls.some(c=>c[0]==='push'&&c[1]==='/kelas'));
  setConfigured(false);h.render();assert.equal(find(h.tree,'button','Masuk dengan Google').props.disabled,true);assert.ok(text(h.tree).includes('Akun daring belum diaktifkan'));
+});
+
+test('pendaftaran tanpa konfirmasi memakai refresh profil dan tidak mengirim login kedua',async()=>{
+ let refreshed=0;state.ctx.refresh=async()=>{refreshed++};state.signup=async()=>({access_token:'signup-session'});
+ const h=harness(AuthScreen);find(h.tree,'button','Daftar di sini').props.onClick();h.render();
+ await nodes(h.tree,n=>n.type==='form')[0].props.onSubmit({preventDefault(){},currentTarget:{values:{email:'siswa@test.id',password:'password123',name:'Siswa'}}});
+ assert.equal(refreshed,1);assert.ok(!state.calls.some(c=>c[0]==='login'));h.dispose();
+});
+
+test('pemulihan menolak konfirmasi berbeda lalu menyimpan sandi dan keluar',async()=>{
+ const h=harness(PasswordRecovery);const submit=values=>nodes(h.tree,n=>n.type==='form')[0].props.onSubmit({preventDefault(){},currentTarget:{values}});
+ await submit({password:'password123',confirmation:'berbeda123'});h.render();assert.ok(text(h.tree).includes('belum sama'));assert.equal(state.calls.length,0);
+ let body;state.db=async(_url,options)=>{body=JSON.parse(options.body)};
+ await submit({password:'password123',confirmation:'password123'});h.render();assert.equal(body.password,'password123');assert.ok(state.calls.some(c=>c[0]==='logout'));assert.ok(text(h.tree).includes('Kata sandi berhasil diperbarui'));h.dispose();
 });
 
 test('menu informasi, akun, menu mobile, dan Escape membuka/menutup panel yang benar',async()=>{

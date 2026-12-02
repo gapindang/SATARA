@@ -1,23 +1,26 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, MapPin, Gamepad2, Leaf, GraduationCap, Users, Mail, LockKeyhole, Eye, EyeOff, LogIn, Home, Trophy, CircleHelp, LoaderCircle, UserRound, GoogleMark } from '@/components/icons';
 import { Brand } from './brand';
 import { useSatara } from './provider';
-import { googleSignIn, signUp, resetPassword, configured } from '@/lib/supabase';
+import { googleSignIn, signUp, resetPassword, configured, authProviders } from '@/lib/supabase';
 type Mode='login'|'signup'|'reset';
 export function AuthScreen(){
  const router=useRouter(),ctx=useSatara(),emailRef=useRef<HTMLInputElement>(null);
  const [mode,setMode]=useState<Mode>('login'),[role,setRole]=useState<'student'|'teacher'>('student'),[show,setShow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[success,setSuccess]=useState('');
+ const [googleEnabled,setGoogleEnabled]=useState(false);
+ useEffect(()=>{let active=true;if(configured)authProviders().then(settings=>{if(active)setGoogleEnabled(settings.external?.google===true)}).catch(()=>{});return()=>{active=false}},[]);
+ useEffect(()=>{if(ctx.ready&&ctx.user&&!ctx.demo&&!busy)router.replace(ctx.user.role==='teacher'?'/kelas':'/belajar')},[ctx.ready,ctx.user,ctx.demo,busy,router]);
  function switchMode(next:Mode){if(busy)return;setMode(next);setError('');setSuccess('');setShow(false)}
  async function submit(e:FormEvent<HTMLFormElement>){
-  e.preventDefault();if(busy)return;setError('');setSuccess('');
+  e.preventDefault();if(busy||!ctx.ready)return;setError('');setSuccess('');
   const form=new FormData(e.currentTarget),email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),name=String(form.get('name')||'').trim();
   if(mode==='signup'&&!name){setError('Nama lengkap perlu diisi, bukan hanya spasi.');return}
   setBusy(true);try{
    if(mode==='login'){await ctx.login(email,password);router.push('/belajar')}
-   else if(mode==='signup'){const result=await signUp(email,password,name,role);if(result.access_token){await ctx.login(email,password);router.push('/belajar')}else setSuccess('Pendaftaran berhasil! Buka emailmu untuk mengonfirmasi akun. Akun guru memerlukan persetujuan pengelola.')}
+   else if(mode==='signup'){const result=await signUp(email,password,name,role);if(result.access_token){await ctx.refresh();router.push('/belajar')}else setSuccess('Pendaftaran berhasil! Buka emailmu untuk mengonfirmasi akun.'+(role==='teacher'?' Akun guru memerlukan persetujuan pengelola.':''))}
    else{await resetPassword(email);setSuccess('Jika email terdaftar, tautan pemulihan akan dikirim. Periksa kotak masukmu.')}
   }catch(e){setError(e instanceof Error?e.message:'Permintaan belum berhasil. Coba kembali.')}finally{setBusy(false)}
  }
@@ -35,9 +38,9 @@ export function AuthScreen(){
  {mode==='login'&&<button className="text-button forgot" type="button" disabled={busy} onClick={()=>switchMode('reset')}>Lupa kata sandi?</button>}
  {!configured&&<p className="auth-service-note">Akun daring belum diaktifkan. Kamu bisa mulai lewat mode jelajah di bawah.</p>}
  {error&&<p className="form-error" role="alert">{error}</p>}{success&&<p className="form-success" role="status">{success}</p>}
- <button type="submit" className="button full" disabled={busy||!configured}>{busy?<LoaderCircle size={18} className="spin"/>:null}{mode==='signup'?'Daftar Sekarang':mode==='reset'?'Kirim Tautan Pemulihan':<>Masuk <LogIn size={17}/></>}</button>
+ <button type="submit" className="button full" disabled={busy||!configured||!ctx.ready}>{busy?<LoaderCircle size={18} className="spin"/>:null}{!ctx.ready?'Memeriksa sesi...':mode==='signup'?'Daftar Sekarang':mode==='reset'?'Kirim Tautan Pemulihan':<>Masuk <LogIn size={17}/></>}</button>
  </form>
- {mode!=='reset'&&<><div className="or-divider"><span>atau</span></div><button type="button" className="button outline full google" disabled={busy||!configured} onClick={()=>{setError('');try{googleSignIn()}catch(e){setError((e as Error).message)}}}><GoogleMark size={19}/>Masuk dengan Google</button></>}
+ {mode!=='reset'&&<><div className="or-divider"><span>atau</span></div><button type="button" className="button outline full google" disabled={busy||!ctx.ready||!configured||!googleEnabled} onClick={()=>{setError('');try{googleSignIn()}catch(e){setError((e as Error).message)}}}><GoogleMark size={19}/>Masuk dengan Google</button>{configured&&!googleEnabled&&<p className="auth-service-note">Masuk dengan Google belum tersedia. Gunakan email dan kata sandi.</p>}</>}
  <p className="signup-link">{mode==='login'?<>Belum punya akun? <button type="button" disabled={busy} onClick={()=>switchMode('signup')}>Daftar di sini</button></>:<button type="button" disabled={busy} onClick={()=>switchMode('login')}>Kembali ke halaman masuk</button>}</p>
  <div className="demo-access"><span className="demo-title">Jelajahi SATARA tanpa akun</span><div className="demo-role-actions"><button type="button" disabled={busy} onClick={()=>explore('student')}><GraduationCap size={16}/>Jelajah Siswa</button><button type="button" disabled={busy} onClick={()=>explore('teacher')}><Users size={16}/>Jelajah Guru</button></div><span>Progres jelajah tersimpan di perangkat ini</span></div>
  </section></main><footer className="auth-footer">SATARA · Smart Literature Learning <span>Merawat sastra, merayakan Nusantara.</span></footer></div>

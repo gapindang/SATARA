@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,appendFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import ts from 'typescript';
 export const directory='tmp/ui-tests';
@@ -29,6 +29,7 @@ await writeFile(directory+'/shell-stub.mjs',`export function Hero(){return null}
 await writeFile(directory+'/brand.mjs',`export function Brand(){return null}`);
 await writeFile(directory+'/sources.mjs',`export function SourceReferences(){return null}export function CurationNote(){return null}export const sourceDate=v=>v||'';`);
 await writeFile(directory+'/db.mjs',`import {state} from './fixture.mjs';export let configured=true;export const setConfigured=v=>configured=v;export const request=(...args)=>state.db(...args);export const signUp=(...args)=>state.signup(...args);export const resetPassword=(...args)=>state.reset(...args);export const googleSignIn=()=>state.google();export const restoreSession=async()=>null;export const currentSession=()=>({access_token:'test'});export const validSession=async()=>({access_token:'test'});`);
+await appendFile(directory+'/db.mjs',`export const onSessionCleared=()=>()=>{};export const storeSession=()=>{};export const authProviders=async()=>({external:{google:true}});export const updatePassword=password=>state.db('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})},true);`);
 const iconSource=await readFile('src/lib/icon-sources.ts','utf8');
 await writeFile(directory+'/icon-sources.mjs',ts.transpileModule(iconSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText);
 const names=Object.keys((await import(pathToFileURL(process.cwd()+'/'+directory+'/icon-sources.mjs'))).iconNames);
@@ -40,7 +41,7 @@ for(const name of ['themes','island-content','content','progress','activities','
  code=code.replace(/from '\.\/([\w-]+)'/g,"from './$1.mjs'");
  await writeFile(directory+'/'+name+'.mjs',code);
 }
-for(const name of ['auth-screen','shell','lesson','provider','classes','student-pages','tutor','indonesia-map','island-overview','explore']){
+for(const name of ['auth-screen','password-recovery','shell','lesson','provider','classes','student-pages','tutor','indonesia-map','island-overview','explore']){
  let source=await readFile('src/components/'+name+'.tsx','utf8');
  source=source.replace("import shapes from '@/data/indonesia-islands.json';",'const shapes='+await readFile('src/data/indonesia-islands.json','utf8')+';');
  const imports={'react':'hooks','next/navigation':'navigation','next/link':'link','next/image':'image','@/components/icons':'icons','./provider':'fixture','@/lib/supabase':'db','./shell':'shell-stub','./brand':'brand','./source-references':'sources','@/lib/content':'content','@/lib/progress':'progress','@/lib/activities':'activities','@/lib/island-content':'island-content','@/lib/exploration':'exploration'};
